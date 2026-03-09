@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodDelivery</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#ea580c', // orange-600
+                        secondary: '#dc2626', // red-600
+                        dark: '#191919',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+
+        body {
+            font-family: "Josefin Sans", sans-serif;
+        }
+        /* Custom utilities */
+        .gradient-text {
+            background: linear-gradient(to right, #ea580c, #dc2626);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #ea580c, #dc2626);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body
+    class=" antialiased text-[#191919] bg-white bg-[linear-gradient(180deg,rgba(245,71,72,0.06)_0%,rgba(245,71,72,0)_100%)] dark:bg-[#0D0D0D] dark:bg-none dark:text-[#fff] transition-colors duration-300 selection:bg-primary selection:text-white">
+
+    <!-- 1. Header / Navbar -->
+    <header
+        class="fixed top-0 w-full bg-white/90 dark:bg-[#0D0D0D]/90 backdrop-blur-md shadow-sm z-50 transition-all duration-300"
+        id="navbar">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div
+                        class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shrink-0 group-hover:scale-105 transition-transform">
+                        <i data-lucide="utensils" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight text-dark dark:text-white">Food<span
+                            class="text-primary">Eats</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#home"
+                        class="text-gray-900 dark:text-gray-100 font-medium hover:text-primary transition-colors">Bosh
+                        sahifa</a>
+                    <a href="#offers"
+                        class="text-gray-600 dark:text-gray-400 font-medium hover:text-primary transition-colors">Takliflar</a>
+                    <a href="#services"
+                        class="text-gray-600 dark:text-gray-400 font-medium hover:text-primary transition-colors">Xizmatlar</a>
+                    <a href="#menu"
+                        class="text-gray-600 dark:text-gray-400 font-medium hover:text-primary transition-colors">Menyu</a>
+                    <a href="#contact"
+                        class="text-gray-600 dark:text-gray-400 font-medium hover:text-primary transition-colors">Aloqa</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="hidden lg:flex items-center gap-4">
+                    <!-- Theme Toggle Btn -->
+                    <button id="theme-toggle"
+                        class="p-2 text-gray-600 dark:text-gray-300 hover:text-primary transition-colors rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    </button>
+                    <button
+                        class="open-cart-modal-btn p-2 text-gray-600 dark:text-gray-300 hover:text-primary transition-colors relative">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        <span
+                            class="absolute top-0 right-0 w-4 h-4 bg-primary text-white text-[10px] font-bold rounded-full flex items-center justify-center">2</span>
+                    </button>
+                    <button
+                        class="open-auth-modal-btn bg-gradient-primary text-white px-6 py-2.5 rounded-full font-medium hover:shadow-lg hover:shadow-primary/30 transform hover:-translate-y-0.5 transition-all">
+                        Tizimga kirish
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="p-2 lg:hidden text-gray-600" id="mobile-menu-btn">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div class="lg:hidden hidden bg-white dark:bg-[#0D0D0D] border-t border-gray-100 absolute w-full left-0 shadow-lg"
+            id="mobile-menu">
+            <div class="flex flex-col px-4 py-6 gap-4">
+                <a href="#home" class="text-gray-900 font-medium hover:text-primary px-2 py-1">Bosh sahifa</a>
+                <a href="#offers" class="text-gray-600 font-medium hover:text-primary px-2 py-1">Takliflar</a>
+                <a href="#services" class="text-gray-600 font-medium hover:text-primary px-2 py-1">Xizmatlar</a>
+                <a href="#menu" class="text-gray-600 font-medium hover:text-primary px-2 py-1">Menyu</a>
+                <a href="#contact" class="text-gray-600 font-medium hover:text-primary px-2 py-1">Aloqa</a>
+                <div class="w-full h-px bg-gray-100 my-2"></div>
+                <button
+                    class="open-auth-modal-btn bg-primary text-white px-6 py-3 rounded-xl font-medium w-full text-center">
+                    Tizimga kirish
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
+                <!-- Text Content -->
+                <div
+                    class="w-full lg:w-1/2 flex flex-col items-center text-center lg:items-start lg:text-left relative z-10">
+
+                    <h1
+                        class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-6 text-dark dark:text-white">
+                        Bizning <span class="gradient-text">taomlarimiz</span> <br> ideal holda yetkazib beriladi
+                    </h1>
+                    <p class="text-gray-500 dark:text-gray-400 text-lg sm:text-xl mb-8 max-w-lg leading-relaxed">
+                        Eng yaxshi restoranlardan ajoyib taom va ichimliklarni kashf eting. Uyingizga tez, yangi va
+                        issiq holda yetkazib beramiz.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                        <button
+                            class="bg-gradient-primary text-white px-8 py-4 rounded-full font-semibold text-lg hover:shadow-xl hover:shadow-primary/30 transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                            Buyurtma berish
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+
+                </div>
+
+                <!-- Image Composition -->
+                <div class="w-full lg:w-1/2 relative">
+                    <!-- Decorative Blob -->
+                    <div
+                        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] bg-gradient-to-tr from-orange-200 to-red-100 rounded-full blur-3xl opacity-60 -z-10">
+                    </div>
+
+                    <div class=" relative group">
+                        <!-- Main Image -->
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop"
+                            alt="Delicious Food"
+                            class="rounded-[2.5rem] shadow-2xl object-cover w-full h-[400px] sm:h-[500px] xl:h-[600px] transform group-hover:scale-[1.02] transition-transform duration-500">
+
+                    
+
+                       
+                        
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Today Special Offers -->
+    <section id="offers" class="py-16 lg:py-24 relative">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
+            <div
+                class="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 sm:mb-16 gap-6 text-center md:text-left">
+                <div>
+                    <span class="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Sifatli Taom</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-dark dark:text-white">Bugungi Maxsus <span
+                            class="gradient-text">Takliflar</span></h2>
+                </div>
+
+                <!-- Navigation -->
+                <div class="hidden md:flex gap-3">
+                    <button id="prev-offer"
+                        class="w-12 h-12 rounded-full bg-white border border-gray-200 text-gray-600 flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-all shadow-sm">
+                        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                    </button>
+                    <button id="next-offer"
+                        class="w-12 h-12 rounded-full bg-white border border-gray-200 text-gray-600 flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-all shadow-sm">
+                        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Carousel -->
+            <div id="offers-container"
+                class="flex gap-6 lg:gap-8 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-8 -mx-4 px-4 md:mx-0 md:px-0 scroll-smooth">
+                <!-- Card 1 -->
+                <div
+                    class="w-[85vw] md:w-[calc(50%-12px)] lg:w-[calc(25%-24px)] flex-none snap-center bg-[linear-gradient(179.69deg,rgba(255,255,255,0)_-31.53%,#F54748_303.75%)] border border-gray-100 dark:border-gray-700 rounded-2xl p-4 shadow-soft hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+                    <div class="relative rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop"
+                            alt="Cheese Burger"
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-lg">
+                            -20%
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3
+                            class="text-lg font-bold text-dark dark:text-white group-hover:text-primary transition-colors">
+                            Double Cheese
+                            Burger</h3>
+                        <div class="flex items-center gap-1 text-sm font-semibold bg-gray-50 px-2 py-1 rounded-md">
+                            <i data-lucide="star" class="w-3.5 h-3.5 text-yellow-500 fill-current"></i>
+                            4.8
+                        </div>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4 line-clamp-2">Ikki qavatli chedar pishlog'i, yangi uzilgan
+                        salat bargi va maxsus sous qo'shilgan sersuv mol go'shti kotleti.</p>
+                    <div class="flex items-center justify-between mt-auto">
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-xl font-bold text-dark dark:text-white">$12.50</span>
+                            <span class="text-sm text-gray-400 line-through">$15.00</span>
+                        </div>
+                        <button
+                            class="open-modal-btn w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="w-[85vw] md:w-[calc(50%-12px)] lg:w-[calc(25%-24px)] flex-none snap-center bg-[linear-gradient(179.69deg,rgba(255,255,255,0)_-31.53%,#F54748_303.75%)] border border-gray-100 dark:border-gray-700 rounded-2xl p-4 shadow-soft hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+                    <div class="relative rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=800&auto=format&fit=crop"
+                            alt="Pepperoni Pizza"
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-lg">
+                            -15%
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3
+                            class="text-lg font-bold text-dark dark:text-white group-hover:text-primary transition-colors">
+                            Pepperoni
+                            Pizza</h3>
+                        <div class="flex items-center gap-1 text-sm font-semibold bg-gray-50 px-2 py-1 rounded-md">
+                            <i data-lucide="star" class="w-3.5 h-3.5 text-yellow-500 fill-current"></i>
+                            4.9
+                        </div>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4 line-clamp-2">Motsarella pishlog'i va oliy navli pepperoni
+                        bo'laklari bilan to'ldirilgan qarsillab turgan xamir.</p>
+                    <div class="flex items-center justify-between mt-auto">
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-xl font-bold text-dark dark:text-white">$18.00</span>
+                            <span class="text-sm text-gray-400 line-through">$21.50</span>
+                        </div>
+                        <button
+                            class="open-modal-btn w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="w-[85vw] md:w-[calc(50%-12px)] lg:w-[calc(25%-24px)] flex-none snap-center bg-[linear-gradient(179.69deg,rgba(255,255,255,0)_-31.53%,#F54748_303.75%)] border border-gray-100 dark:border-gray-700 rounded-2xl p-4 shadow-soft hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+                    <div class="relative rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=800&auto=format&fit=crop"
+                            alt="Healthy Salad"
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3
+                            class="text-lg font-bold text-dark dark:text-white group-hover:text-primary transition-colors">
+                            Yashil Foydali <br>
+                            Salat</h3>
+                        <div class="flex items-center gap-1 text-sm font-semibold bg-gray-50 px-2 py-1 rounded-md">
+                            <i data-lucide="star" class="w-3.5 h-3.5 text-yellow-500 fill-current"></i>
+                            4.7
+                        </div>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4 line-clamp-2">Yangi uzilgan organik ko'katlar, olcha
+                        pomidorlari, avokado va balzamik qayla.</p>
+                    <div class="flex items-center justify-between mt-auto">
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-xl font-bold text-dark dark:text-white">$9.50</span>
+                        </div>
+                        <button
+                            class="open-modal-btn w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div
+                    class="w-[85vw] md:w-[calc(50%-12px)] lg:w-[calc(25%-24px)] flex-none snap-center bg-[linear-gradient(179.69deg,rgba(255,255,255,0)_-31.53%,#F54748_303.75%)] border border-gray-100 dark:border-gray-700 rounded-2xl p-4 shadow-soft hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+                    <div class="relative rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=800&auto=format&fit=crop"
+                            alt="Italian Pasta"
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-lg">
+                            -10%
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3
+                            class="text-lg font-bold text-dark dark:text-white group-hover:text-primary transition-colors">
+                            Italian Pasta
+                        </h3>
+                        <div class="flex items-center gap-1 text-sm font-semibold bg-gray-50 px-2 py-1 rounded-md">
+                            <i data-lucide="star" class="w-3.5 h-3.5 text-yellow-500 fill-current"></i>
+                            4.9
+                        </div>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4 line-clamp-2">Ziravorli tomat sousi, yangi uzilgan rayhon va
+                        parmezan pishlog'i qo'shilgan an'anaviy spagetti.</p>
+                    <div class="flex items-center justify-between mt-auto">
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-xl font-bold text-dark dark:text-white">$14.00</span>
+                            <span class="text-sm text-gray-400 line-through">$15.50</span>
+                        </div>
+                        <button
+                            class="open-modal-btn w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. About / Services Section -->
+    <section id="services" class="py-16 lg:py-24 overflow-hidden">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                <!-- Left: Image -->
+                <div class="w-full lg:w-1/2 relative">
+                    <div class="relative z-10 p-4">
+                        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=1554&auto=format&fit=crop"
+                            alt="Professional Chef"
+                            class="rounded-[2rem] w-full h-auto object-cover shadow-2xl z-10 relative">
+                        <!-- Decorative Shape -->
+                        <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-primary/20 rounded-full blur-2xl -z-10">
+                        </div>
+                        <div class="absolute -top-6 -right-6 w-32 h-32 bg-yellow-400/20 rounded-full blur-2xl -z-10">
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right: Text Content -->
+                <div class="w-full lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <span class="text-primary font-bold tracking-wider uppercase text-sm mb-2">Nega Bizni
+                        Tanlashadi</span>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-dark dark:text-white mb-6 leading-tight">
+                        Biz taom yetkazib berishga <span class="gradient-text">ishtiyoqmandmiz</span>
+                    </h2>
+                    <p class="text-gray-500 dark:text-gray-400 text-lg mb-8 max-w-lg">
+                        Taomlaringiz nafaqat tez, balki nihoyatda mazali va foydali bo'lishini ta'minlash uchun biz eng
+                        zo'r oshpazlar bilan hamkorlik qilamiz. Yaxshi taom, yaxshi kayfiyat.
+                    </p>
+
+                    <ul class="flex flex-col gap-4 mb-10 w-full max-w-md">
+                        <li class="flex items-center gap-3">
+                            <div
+                                class="w-6 h-6 rounded-full bg-green-100 dark:bg-green-900/40 flex items-center justify-center shrink-0">
+                                <i data-lucide="check" class="w-4 h-4 text-green-600 dark:text-green-400"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300 font-medium text-lg">30 daqiqa ichida tez va
+                                ishonchli yetkazib berish</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div
+                                class="w-6 h-6 rounded-full bg-green-100 dark:bg-green-900/40 flex items-center justify-center shrink-0">
+                                <i data-lucide="check" class="w-4 h-4 text-green-600 dark:text-green-400"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300 font-medium text-lg">Mahalliy fermalardan
+                                olingan yangi mahsulotlar</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div
+                                class="w-6 h-6 rounded-full bg-green-100 dark:bg-green-900/40 flex items-center justify-center shrink-0">
+                                <i data-lucide="check" class="w-4 h-4 text-green-600 dark:text-green-400"></i>
+                            </div>
+                            <span class="text-gray-700 dark:text-gray-300 font-medium text-lg">100% xavfsiz va ishonchli
+                                to'lov tizimi</span>
+                        </li>
+                    </ul>
+
+                    <button
+                        class="bg-gradient-primary text-white px-8 py-4 rounded-full font-semibold text-lg hover:shadow-xl hover:shadow-primary/30 transform hover:-translate-y-1 transition-all">
+                        Biz Haqimizda Ko'proq Ma'lumot
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Menu Section -->
+    <section id="menu" class="py-16 lg:py-24">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
+            <div class="flex flex-col items-center text-center mb-12">
+                <span class="text-primary font-bold tracking-wider uppercase text-sm mb-2">Bizning Menyu</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-dark dark:text-white mb-8">Eng Zo'r Menyumizni <span
+                        class="gradient-text">Kashf Eting</span></h2>
+
+                <!-- Category Filters (Static UI) -->
+                <div class="flex flex-wrap justify-center gap-3 max-w-3xl">
+                    <button
+                        class="px-6 py-2.5 rounded-full bg-primary text-white font-medium shadow-md shadow-primary/20 transition-all">Barchasi</button>
+                    <button
+                        class="px-6 py-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 font-medium hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition-all">Burger</button>
+                    <button
+                        class="px-6 py-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 font-medium hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition-all">Pitsa</button>
+                    <button
+                        class="px-6 py-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 font-medium hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition-all">Osiyo
+                        taomlari</button>
+                    <button
+                        class="px-6 py-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 font-medium hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition-all">Salat</button>
+                    <button
+                        class="px-6 py-2.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 font-medium hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition-all">Pishiriqlar</button>
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Item 1 -->
+                <div
+                    class="flex items-center gap-5 p-4 rounded-2xl bg-[linear-gradient(179.69deg,rgba(255,255,255,0)_-31.53%,#F54748_303.75%)] border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=200&auto=format&fit=crop"
+                        alt="Burger"
+                        class="w-24 h-24 rounded-full object-cover shadow-sm group-hover:scale-105 transition-transform">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <h3
+                                class="text-lg font-bold text-dark dark:text-white group-hover:text-primary transition-colors">
+                                Beef
+                                Burger</h3>
+                            <span class="text-lg font-bold text-primary">$12</span>
+                        </div>
+                        <p class="text-sm text-gray-500 line-clamp-1 mt-1">Caramelized onion, beef, cheese</p>
+                        <div class="flex justify-between items-center mt-3">
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <span class="text-sm text-gray-600 ml-1 font-medium">4.8</span>
+                            </div>
+                            <button
+                                class="open-modal-btn text-primary hover:text-white hover:bg-primary px-3 py-1 rounded-full border border-primary text-sm font-medium transition-colors">Qo'shish</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div
+                    class="flex items-center gap-5 p-4 rounded-2xl bg-[linear-gradient(179.69deg,rgba(255,255,255,0)_-31.53%,#F54748_303.75%)] border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=200&auto=format&fit=crop"
+                        alt="Pizza"
+                        class="w-24 h-24 rounded-full object-cover shadow-sm group-hover:scale-105 transition-transform">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <h3
+                                class="text-lg font-bold text-dark dark:text-white group-hover:text-primary transition-colors">
+                                Margherita</h3>
+                            <span class="text-lg font-bold text-primary">$18</span>
+                        </div>
+                        <p class="text-sm text-gray-500 line-clamp-1 mt-1">Tomato sauce, mozzarella</p>
+                        <div class="flex justify-between items-center mt-3">
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <span class="text-sm text-gray-600 ml-1 font-medium">4.9</span>
+                            </div>
+                            <button
+                                class="open-modal-btn text-primary hover:text-white hover:bg-primary px-3 py-1 rounded-full border border-primary text-sm font-medium transition-colors">Qo'shish</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div
+                    class="flex items-center gap-5 p-4 rounded-2xl bg-[linear-gradient(179.69deg,rgba(255,255,255,0)_-31.53%,#F54748_303.75%)] border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=200&auto=format&fit=crop"
+                        alt="Steak"
+                        class="w-24 h-24 rounded-full object-cover shadow-sm group-hover:scale-105 transition-transform">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <h3
+                                class="text-lg font-bold text-dark dark:text-white group-hover:text-primary transition-colors">
+                                Qovurilgan
+                                Steyk</h3>
+                            <span class="text-lg font-bold text-primary">$24</span>
+                        </div>
+                        <p class="text-sm text-gray-500 line-clamp-1 mt-1">Oliy navli mol go'shti, qovurilgan
+                            sabzavotlar</p>
+                        <div class="flex justify-between items-center mt-3">
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <span class="text-sm text-gray-600 ml-1 font-medium">4.7</span>
+                            </div>
+                            <button
+                                class="open-modal-btn text-primary hover:text-white hover:bg-primary px-3 py-1 rounded-full border border-primary text-sm font-medium transition-colors">Qo'shish</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div
+                    class="flex items-center gap-5 p-4 rounded-2xl bg-[linear-gradient(179.69deg,rgba(255,255,255,0)_-31.53%,#F54748_303.75%)] border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?q=80&w=200&auto=format&fit=crop"
+                        alt="Pasta"
+                        class="w-24 h-24 rounded-full object-cover shadow-sm group-hover:scale-105 transition-transform">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <h3
+                                class="text-lg font-bold text-dark dark:text-white group-hover:text-primary transition-colors">
+                                Penne
+                                Pastasi</h3>
+                            <span class="text-lg font-bold text-primary">$14</span>
+                        </div>
+                        <p class="text-sm text-gray-500 line-clamp-1 mt-1">Ziravorli tomat va rayhonli sous</p>
+                        <div class="flex justify-between items-center mt-3">
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <span class="text-sm text-gray-600 ml-1 font-medium">4.6</span>
+                            </div>
+                            <button
+                                class="open-modal-btn text-primary hover:text-white hover:bg-primary px-3 py-1 rounded-full border border-primary text-sm font-medium transition-colors">Qo'shish</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div
+                    class="flex items-center gap-5 p-4 rounded-2xl bg-[linear-gradient(179.69deg,rgba(255,255,255,0)_-31.53%,#F54748_303.75%)] border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=200&auto=format&fit=crop"
+                        alt="Salad"
+                        class="w-24 h-24 rounded-full object-cover shadow-sm group-hover:scale-105 transition-transform">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <h3
+                                class="text-lg font-bold text-dark dark:text-white group-hover:text-primary transition-colors">
+                                Sezar
+                                Salati</h3>
+                            <span class="text-lg font-bold text-primary">$10</span>
+                        </div>
+                        <p class="text-sm text-gray-500 line-clamp-1 mt-1">Qarsillab turgan salat yaprog'i, parmezan,
+                            suxariklar</p>
+                        <div class="flex justify-between items-center mt-3">
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <span class="text-sm text-gray-600 ml-1 font-medium">4.8</span>
+                            </div>
+                            <button
+                                class="open-modal-btn text-primary hover:text-white hover:bg-primary px-3 py-1 rounded-full border border-primary text-sm font-medium transition-colors">Qo'shish</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div
+                    class="flex items-center gap-5 p-4 rounded-2xl bg-[linear-gradient(179.69deg,rgba(255,255,255,0)_-31.53%,#F54748_303.75%)] border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?q=80&w=200&auto=format&fit=crop"
+                        alt="Sushi"
+                        class="w-24 h-24 rounded-full object-cover shadow-sm group-hover:scale-105 transition-transform">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <h3
+                                class="text-lg font-bold text-dark dark:text-white group-hover:text-primary transition-colors">
+                                Sushi
+                                Seti</h3>
+                            <span class="text-lg font-bold text-primary">$22</span>
+                        </div>
+                        <p class="text-sm text-gray-500 line-clamp-1 mt-1">Yangi losos balig'i, avokado, guruch</p>
+                        <div class="flex justify-between items-center mt-3">
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <span class="text-sm text-gray-600 ml-1 font-medium">4.9</span>
+                            </div>
+                            <button
+                                class="open-modal-btn text-primary hover:text-white hover:bg-primary px-3 py-1 rounded-full border border-primary text-sm font-medium transition-colors">Qo'shish</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="./products.html"
+                    class="text-primary font-bold hover:text-dark transition-colors inline-flex items-center gap-2">
+                    To'liq Menyuni Ko'rish <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Mobile App Promo Section -->
+    <section class="py-12">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
+            <div
+                class="bg-orange-50 dark:bg-gray-800/50 dark:border dark:border-gray-800 rounded-[2.5rem] p-8 md:p-12 lg:p-16 overflow-hidden relative">
+                <!-- Background Decoration -->
+                <div
+                    class="absolute top-0 right-0 w-64 h-64 bg-orange-200 dark:bg-primary/20 rounded-full blur-3xl opacity-50 translate-x-1/2 -translate-y-1/2">
+                </div>
+
+                <div class="flex flex-col lg:flex-row items-center gap-12 relative z-10">
+                    <!-- Text Content -->
+                    <div class="w-full lg:w-1/2 text-center lg:text-left">
+                        <h2
+                            class="text-3xl md:text-4xl lg:text-5xl font-bold text-dark dark:text-white mb-6 leading-tight">
+                            <span class="gradient-text">FoodEats</span> Ilovasini ishlatish uchun QR kodni scan qiling
+                        </h2>
+                        
+                        
+                    </div>
+                    <!-- Image QR Code -->
+                    <div class="w-full lg:w-1/2 flex justify-center">
+                        <div class="relative w-[300px] h-[300px]">
+                            <img src="./qr-code.svg"
+                                alt="App Preview"
+                                class="w-full h-full object-cover rounded-[3rem] shadow-2xl border-8 border-white group-hover:-translate-y-4 transition-transform duration-500 group">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer id="contact" class="bg-dark text-white pt-20 pb-10">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Branding & Description -->
+                <div class="space-y-6">
+                    <a href="#" class="flex items-center gap-2">
+                        <div
+                            class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shrink-0">
+                            <i data-lucide="utensils" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-2xl font-bold tracking-tight text-white">Food<span
+                                class="text-primary">Eats</span></span>
+                    </a>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        Bizning vazifamiz qorningizni mazali taomlar bilan to'ydirish va ularni tez hamda bepul yetkazib
+                        berishdir.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Useful Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Foydali Havolalar</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Biz Haqimizda</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Menyu</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Yetkazib berish</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Maxfiylik
+                                Siyosati</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Bizning Xizmatlar</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Hamkor
+                                Restoranlar</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Buyurtmani
+                                Kuzatish</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-primary transition-colors">Qo'llab-quvvatlash</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Foydalanish
+                                Shartlari</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Biz bilan Bog'lanish</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
+                            <span class="text-gray-400">123 Street, New York, USA</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-primary shrink-0"></i>
+                            <span class="text-gray-400">+1 234 567 890</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-primary shrink-0"></i>
+                            <span class="text-gray-400">info@foodeats.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-400 text-sm text-center md:text-left">
+                    &copy; 2026 FoodEats. Barcha huquqlar himoyalangan.
+                </p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Shartlar</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Maxfiylik</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal Component -->
+    <div id="cart-modal" class="fixed inset-0 z-[100] hidden items-center justify-center">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-dark/60 backdrop-blur-sm transition-opacity opacity-0" id="cart-modal-overlay">
+        </div>
+
+        <!-- Modal Content -->
+        <div class="bg-white bg-[linear-gradient(180deg,rgba(245,71,72,0.06)_0%,rgba(245,71,72,0)_100%)] dark:bg-[#0D0D0D] dark:bg-none text-[#191919] dark:text-[#fff] rounded-3xl w-[90%] sm:w-full max-w-lg relative z-10 transform scale-95 opacity-0 transition-all duration-300 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            id="cart-modal-content">
+
+
+            <!-- Modal Body: Cart Items -->
+            <div class="p-4 sm:p-6 overflow-y-auto hide-scrollbar">
+                <!-- Header -->
+                <div class="mb-4 pb-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center">
+                    <h3 class="text-xl sm:text-2xl font-bold text-dark dark:text-white">Savatchangiz</h3>
+                    <span class="bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">2
+                        ta Mahsulot</span>
+                </div>
+
+                <!-- Cards Grid -->
+                <div class="flex flex-col gap-4 mb-6">
+                    <!-- Card 1 -->
+                    <div
+                        class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-4 border border-gray-100 dark:border-gray-700 flex items-center gap-4">
+                        <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=200&auto=format&fit=crop"
+                                class="w-full h-full object-cover" alt="Double Cheese Burger">
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-base font-bold text-dark dark:text-white mb-1 line-clamp-1">Ikki Qavatli
+                                Pishloqli
+                                Burger</h4>
+                            <span class="text-lg font-bold text-primary">$12.50</span>
+                        </div>
+                        <div class="flex flex-col items-end gap-2 shrink-0">
+                            <button class="text-gray-400 hover:text-red-500 transition-colors"><i data-lucide="trash-2"
+                                    class="w-4 h-4"></i></button>
+                            <div
+                                class="flex items-center gap-2 bg-white dark:bg-gray-700 px-1 py-1 rounded-full border border-gray-200 dark:border-gray-600">
+                                <button
+                                    class="w-6 h-6 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"><i
+                                        data-lucide="minus" class="w-3 h-3"></i></button>
+                                <span class="font-bold w-4 text-center text-sm dark:text-white">1</span>
+                                <button
+                                    class="w-6 h-6 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"><i
+                                        data-lucide="plus" class="w-3 h-3"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div
+                        class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-4 border border-gray-100 dark:border-gray-700 flex items-center gap-4">
+                        <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=200&auto=format&fit=crop"
+                                class="w-full h-full object-cover" alt="Pepperoni Pizza">
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-base font-bold text-dark dark:text-white mb-1 line-clamp-1">Pepperoni
+                                Pitsasi
+                            </h4>
+                            <span class="text-lg font-bold text-primary">$18.00</span>
+                        </div>
+                        <div class="flex flex-col items-end gap-2 shrink-0">
+                            <button class="text-gray-400 hover:text-red-500 transition-colors"><i data-lucide="trash-2"
+                                    class="w-4 h-4"></i></button>
+                            <div
+                                class="flex items-center gap-2 bg-white dark:bg-gray-700 px-1 py-1 rounded-full border border-gray-200 dark:border-gray-600">
+                                <button
+                                    class="w-6 h-6 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"><i
+                                        data-lucide="minus" class="w-3 h-3"></i></button>
+                                <span class="font-bold w-4 text-center text-sm dark:text-white">1</span>
+                                <button
+                                    class="w-6 h-6 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"><i
+                                        data-lucide="plus" class="w-3 h-3"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total & Action -->
+                <div class="flex items-center justify-between mb-6 pt-4 border-t border-gray-100 dark:border-gray-800">
+                    <span class="text-gray-500 dark:text-gray-400 font-medium">Jami Narx:</span>
+                    <span id="cart-total" class="text-2xl font-bold text-dark dark:text-white">$30.50</span>
+                </div>
+
+                <button
+                    class="w-full bg-gradient-primary text-white py-4 rounded-xl font-bold text-lg hover:shadow-xl hover:shadow-primary/30 transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                    Buyurtmani Rasmiylashtirish <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal Component -->
+    <div id="product-modal" class="fixed inset-0 z-[100] hidden items-center justify-center">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-dark/60 backdrop-blur-sm transition-opacity opacity-0"
+            id="product-modal-overlay"></div>
+
+        <!-- Modal Content -->
+        <div class="bg-white bg-[linear-gradient(180deg,rgba(245,71,72,0.06)_0%,rgba(245,71,72,0)_100%)] dark:bg-[#0D0D0D] dark:bg-none text-[#191919] dark:text-[#fff] rounded-3xl w-[90%] sm:w-full max-w-3xl relative z-10 transform scale-95 opacity-0 transition-all duration-300 shadow-2xl overflow-hidden flex flex-col md:flex-row max-h-[90vh]"
+            id="product-modal-content">
+
+
+            <!-- Product Image -->
+            <div class="w-full md:w-1/2 h-56 md:h-auto relative shrink-0">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop"
+                    class="w-full h-full object-cover" alt="Product Image">
+            </div>
+
+            <!-- Product Details -->
+            <div class="w-full md:w-1/2 p-6 sm:p-8 flex flex-col overflow-y-auto hide-scrollbar">
+                <div class="flex justify-between items-start mb-2 mt-4 md:mt-0">
+                    <h3 class="text-2xl sm:text-3xl font-bold text-dark dark:text-white">Ikki Qavatli Pishloqli Burger
+                    </h3>
+                   
+                </div>
+                
+                
+
+                <!-- Customization / Options -->
+                <div class="mb-6 space-y-3">
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">O'lchamni
+                        Tanlang</label>
+                    <div class="flex gap-3">
+                        <button
+                            class="flex-1 py-2.5 border-2 border-primary text-primary font-bold rounded-xl bg-primary/5 transition-colors">Odatiy</button>
+                        <button
+                            class="flex-1 py-2.5 border-2 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 font-bold rounded-xl hover:border-primary hover:text-primary transition-colors">Katta</button>
+                    </div>
+                </div>
+
+                <div class="mb-8 space-y-3">
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Qo'shimchalar</label>
+                    <div class="space-y-2">
+                        <label
+                            class="flex items-center justify-between p-3 rounded-xl border border-gray-200 dark:border-gray-700 cursor-pointer hover:border-primary transition-colors">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox"
+                                    class="w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Qo'shimcha
+                                    Pishloq</span>
+                            </div>
+                            <span class="text-sm font-bold text-gray-900 dark:text-white">+$1.50</span>
+                        </label>
+                        <label
+                            class="flex items-center justify-between p-3 rounded-xl border border-gray-200 dark:border-gray-700 cursor-pointer hover:border-primary transition-colors">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox"
+                                    class="w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Bekon</span>
+                            </div>
+                            <span class="text-sm font-bold text-gray-900 dark:text-white">+$2.00</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div
+                    class="flex items-center justify-between mt-auto pt-6 border-t border-gray-100 dark:border-gray-800 gap-4">
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-dark dark:text-white">$12.50</span>
+                    </div>
+                    <!-- Quantity -->
+                    <div
+                        class="flex items-center gap-3 bg-gray-50 dark:bg-gray-800 px-2 py-1.5 rounded-full border border-gray-200 dark:border-gray-700 shrink-0">
+                        <button
+                            class="w-8 h-8 rounded-full bg-white dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 shadow-sm hover:text-primary transition-colors">
+                            <i data-lucide="minus" class="w-4 h-4"></i>
+                        </button>
+                        <span class="font-bold w-4 text-center dark:text-white">1</span>
+                        <button
+                            class="w-8 h-8 rounded-full bg-white dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 shadow-sm hover:text-primary transition-colors">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <button
+                    class="w-full mt-6 bg-gradient-primary text-white py-4 rounded-xl font-bold text-lg hover:shadow-xl hover:shadow-primary/30 transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 min-h-[56px]">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i> Savatga Qo'shish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal Component -->
+    <div id="auth-modal" class="fixed inset-0 z-[100] hidden items-center justify-center">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-dark/60 backdrop-blur-sm transition-opacity opacity-0" id="auth-modal-overlay">
+        </div>
+
+        <!-- Modal Content -->
+        <div class="bg-white bg-[linear-gradient(180deg,rgba(245,71,72,0.06)_0%,rgba(245,71,72,0)_100%)] dark:bg-[#0D0D0D] dark:bg-none text-[#191919] dark:text-[#fff] rounded-3xl w-[90%] sm:w-full max-w-md relative z-10 transform scale-95 opacity-0 transition-all duration-300 shadow-2xl overflow-hidden"
+            id="auth-modal-content">
+
+
+            <div class="p-6 sm:p-8">
+                <!-- Header / Tabs -->
+                <div class="flex gap-6 border-b border-gray-100 dark:border-gray-800 mb-6 mt-2">
+                    <button id="tab-signin"
+                        class="pb-3 text-lg font-bold text-primary border-b-2 border-primary transition-colors">Tizimga
+                        Kirish</button>
+                    <button id="tab-register"
+                        class="pb-3 text-lg font-bold text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 border-b-2 border-transparent transition-colors">Ro'yxatdan
+                        O'tish</button>
+                </div>
+
+                <!-- Sign In Form -->
+                <form id="form-signin" class="space-y-4 flex flex-col">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Elektron
+                            Manzil</label>
+                        <input type="email" placeholder="Manzilingizni kiriting" required
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-dark dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Parol</label>
+                        <input type="password" placeholder="Parolingizni kiriting" required
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-dark dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all">
+                    </div>
+                    <div class="flex items-center justify-between text-sm mt-2">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox"
+                                class="w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary">
+                            <span class="text-gray-500 dark:text-gray-400">Meni eslab qol</span>
+                        </label>
+                        <a href="#" class="text-primary hover:underline font-medium">Parolni unutdingizmi?</a>
+                    </div>
+                    <button type="button"
+                        class="mt-4 w-full bg-gradient-primary text-white py-3.5 rounded-xl font-bold text-lg hover:shadow-xl hover:shadow-primary/30 transform hover:-translate-y-0.5 transition-all">
+                        Tizimga Kirish
+                    </button>
+                </form>
+
+                <!-- Register Form (Hidden initially) -->
+                <form id="form-register" class="space-y-4 hidden flex-col">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">To'liq
+                            Ism</label>
+                        <input type="text" placeholder="Ism Familiya" required
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-dark dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Elektron
+                            Manzil</label>
+                        <input type="email" placeholder="Elektron manzilingizni kiriting" required
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-dark dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Parol</label>
+                        <input type="password" placeholder="Parol yarating" required
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-dark dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all">
+                    </div>
+                    <button type="button"
+                        class="mt-4 w-full bg-gradient-primary text-white py-3.5 rounded-xl font-bold text-lg hover:shadow-xl hover:shadow-primary/30 transform hover:-translate-y-0.5 transition-all">
+                        Hisob Yaratish
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialize Lucide Icons & Javascript Logic -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Carousel Logic
+        const offersContainer = document.getElementById('offers-container');
+        const prevOfferBtn = document.getElementById('prev-offer');
+        const nextOfferBtn = document.getElementById('next-offer');
+
+        if (offersContainer && prevOfferBtn && nextOfferBtn) {
+            const getScrollAmount = () => {
+                const firstCard = offersContainer.firstElementChild;
+                return firstCard ? firstCard.offsetWidth + 24 : 340;
+            };
+
+            nextOfferBtn.addEventListener('click', () => {
+                offersContainer.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+            });
+
+            prevOfferBtn.addEventListener('click', () => {
+                offersContainer.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+            });
+        }
+
+        // Setup Shared Modal Logic
+        const setupModal = (modalId, openBtnSelector) => {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            const overlay = document.getElementById(`${modalId}-overlay`);
+            const content = document.getElementById(`${modalId}-content`);
+            const closeBtn = document.getElementById(`close-${modalId}`);
+            const openBtns = document.querySelectorAll(openBtnSelector);
+
+            const openModal = () => {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    overlay.classList.add('opacity-100');
+                    content.classList.remove('opacity-0', 'scale-95');
+                    content.classList.add('opacity-100', 'scale-100');
+                }, 10);
+            };
+
+            const closeModal = () => {
+                overlay.classList.remove('opacity-100');
+                overlay.classList.add('opacity-0');
+                content.classList.remove('opacity-100', 'scale-100');
+                content.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 300);
+            };
+
+            openBtns.forEach(btn => btn.addEventListener('click', openModal));
+            if (closeBtn) closeBtn.addEventListener('click', closeModal);
+            if (overlay) overlay.addEventListener('click', closeModal);
+        };
+
+        // Initialize both modals
+        setupModal('cart-modal', '.open-cart-modal-btn');
+        setupModal('product-modal', '.open-modal-btn');
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('shadow-sm');
+            } else {
+                navbar.classList.add('shadow-sm');
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        // Initial Theme
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+
+            if (htmlElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Auth Modal Logic
+        const authModal = document.getElementById('auth-modal');
+        const authModalOverlay = document.getElementById('auth-modal-overlay');
+        const authModalContent = document.getElementById('auth-modal-content');
+        const closeAuthModalBtn = document.getElementById('close-auth-modal');
+        const openAuthModalBtns = document.querySelectorAll('.open-auth-modal-btn');
+
+        const openAuthModal = () => {
+            authModal.classList.remove('hidden');
+            authModal.classList.add('flex');
+
+            setTimeout(() => {
+                authModalOverlay.classList.remove('opacity-0');
+                authModalOverlay.classList.add('opacity-100');
+                authModalContent.classList.remove('opacity-0', 'scale-95');
+                authModalContent.classList.add('opacity-100', 'scale-100');
+            }, 10);
+        };
+
+        const closeAuthModal = () => {
+            authModalOverlay.classList.remove('opacity-100');
+            authModalOverlay.classList.add('opacity-0');
+            authModalContent.classList.remove('opacity-100', 'scale-100');
+            authModalContent.classList.add('opacity-0', 'scale-95');
+
+            setTimeout(() => {
+                authModal.classList.add('hidden');
+                authModal.classList.remove('flex');
+            }, 300);
+        };
+
+        openAuthModalBtns.forEach(btn => {
+            btn.addEventListener('click', openAuthModal);
+        });
+
+        if (closeAuthModalBtn) closeAuthModalBtn.addEventListener('click', closeAuthModal);
+        if (authModalOverlay) authModalOverlay.addEventListener('click', closeAuthModal);
+
+        // Auth Tabs Logic
+        const tabSignin = document.getElementById('tab-signin');
+        const tabRegister = document.getElementById('tab-register');
+        const formSignin = document.getElementById('form-signin');
+        const formRegister = document.getElementById('form-register');
+
+        const setActiveTab = (activeTab, inactiveTab, activeForm, inactiveForm) => {
+            // Update Tab Styles
+            activeTab.classList.add('text-primary', 'border-primary');
+            activeTab.classList.remove('text-gray-400', 'dark:text-gray-500', 'border-transparent');
+
+            inactiveTab.classList.remove('text-primary', 'border-primary');
+            inactiveTab.classList.add('text-gray-400', 'dark:text-gray-500', 'border-transparent');
+
+            // Toggle Forms
+            activeForm.classList.remove('hidden');
+            activeForm.classList.add('flex');
+            inactiveForm.classList.add('hidden');
+            inactiveForm.classList.remove('flex');
+        };
+
+        if (tabSignin && tabRegister) {
+            tabSignin.addEventListener('click', () => {
+                setActiveTab(tabSignin, tabRegister, formSignin, formRegister);
+            });
+
+            tabRegister.addEventListener('click', () => {
+                setActiveTab(tabRegister, tabSignin, formRegister, formSignin);
+            });
+        }
+    </script>
+</body>
+
+</html>
